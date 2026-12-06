@@ -1,0 +1,23 @@
+# Labeled school days for training the snow day model.
+#
+# event is one of:
+#   closed           school was closed for weather
+#   delayed          school opened late for weather
+#   early_dismissal  sent home early (excluded from training, since it depends on midday weather)
+#   no_school        school was not in session anyway (breaks, holidays); excluded from training
+#
+# Every other weekday from Nov 15 to Mar 31 of a labeled winter counts as a normal school day,
+# so label EVERY closure and delay for each winter you include. Dec 24 to Jan 1 is excluded automatically.
+date,event
+2022-02-03,closed
+2022-02-04,closed
+2022-02-25,closed
+2022-12-16,closed
+2024-11-22,closed
+2025-01-28,delayed
+2025-02-21,delayed
+2025-12-02,closed
+2026-01-26,closed
+2026-02-23,delayed
+2026-02-25,delayed
+2026-03-17,closed

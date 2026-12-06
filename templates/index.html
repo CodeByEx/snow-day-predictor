@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Snow Day Predictor</h1>
+<div>
+    <div class="predict-row">
+        <button id="predictButton" type="button">Predict Snow Days</button>
+        <button id="infoButton" class="info-icon" type="button" aria-label="How to read the results" aria-expanded="false" aria-controls="explanation">?</button>
+    </div>
+    <div id="loading" class="loading" hidden></div>
+    <div id="result" aria-live="polite"></div>
+</div>
+
+<div id="explanation" hidden>
+    <table>
+        <thead>
+            <tr><th>Probability</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>0&ndash;30%</td><td>Little to no chance</td></tr>
+            <tr><td>31&ndash;50%</td><td>Small chance, possible delay</td></tr>
+            <tr><td>51&ndash;70%</td><td>Uncertain, conditions vary</td></tr>
+            <tr><td>71&ndash;90%</td><td>High chance of delay or closure</td></tr>
+            <tr><td>91&ndash;100%</td><td>Very high chance of a snow day</td></tr>
+        </tbody>
+    </table>
+    <p class="hint">Click a day to get an AI-generated weather summary.</p>
+</div>
+
+{% endblock %}
+
+{% block overlay %}
+<div id="summary-backdrop" class="summary-backdrop" hidden>
+    <div id="summary-popup" class="summary-popup" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+        <button class="back-button" type="button">&larr; Back</button>
+        <h2 id="summary-title"></h2>
+        <p id="summary-factors" class="hint"></p>
+        <p id="summary-text"></p>
+    </div>
+</div>
+{% endblock %}

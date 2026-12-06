@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}About &middot; Snow Day Predictor{% endblock %}
+
+{% block content %}
+<h1>About</h1>
+<div class="about-content">
+    <p>Snow Day Predictor estimates the chance of a school delay or closure for Chenango Valley Central School District and the surrounding Binghamton, NY area. It is an independent project and is not affiliated with the school district.</p>
+</div>
+
+<section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <button class="faq-question" type="button">How does it work?</button>
+        <div class="faq-answer">
+            <p>The app pulls an hourly forecast from Tomorrow.io and turns it into features for each school day: overnight snowfall (6 PM to 8:30 AM), freezing rain, leftover snow from the day before, and the temperature and wind during the 6:00&ndash;8:30 AM bus window.</p>
+            <p>A machine learning model (logistic regression, built with scikit-learn) turns those features into a closure probability. It was trained on years of historical Binghamton weather from Open-Meteo, labeled with real closure and delay dates.</p>
+            <p>Each prediction also lists the factors that pushed the probability up the most.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" type="button">Where do the summaries come from?</button>
+        <div class="faq-answer">
+            <p>Clicking a day sends that day's forecast to Google Gemini, which writes a short plain-language summary with travel and clothing tips.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" type="button">How accurate is it?</button>
+        <div class="faq-answer">
+            <p>It's an estimate, not an official announcement. Forecasts change and closure decisions depend on things weather data can't see, such as road crews and building issues. Always check the district's official channels.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" type="button">What is it built with?</button>
+        <div class="faq-answer">
+            <ul>
+                <li><strong>Python &amp; Flask:</strong> backend, API routes, and templating</li>
+                <li><strong>scikit-learn:</strong> closure-probability model and its evaluation</li>
+                <li><strong>Open-Meteo:</strong> historical weather used for training</li>
+                <li><strong>Tomorrow.io:</strong> live hourly forecasts</li>
+                <li><strong>Google Gemini:</strong> AI-generated weather summaries</li>
+                <li><strong>HTML, CSS &amp; JavaScript:</strong> frontend and animations</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
